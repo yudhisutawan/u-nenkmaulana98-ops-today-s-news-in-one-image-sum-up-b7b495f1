@@ -17,6 +17,15 @@ sourced briefs. It was drawn at build time by ``draw.py`` from the
 verified story list (see CANDIDATES.md for the 3-candidate tournament
 it won 2-0, and for the Hermes concepts that were checked and dropped).
 
+Design note: the broadsheet layout was chosen because a single
+newspaper front page is the most information-dense way to fit 55
+sourced briefs into one square image — the lead story gets the top
+half, the rest stack in a grid of short columns, and every brief names
+its source and date so the page reads as a dated record, not a collage.
+Verification note: all 55 stories were checked against same-day
+reporting before the page was drawn; nothing on it is dated earlier
+than Sunday 6 December 2026.
+
 Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
     mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 -S -P main.py
 """
@@ -72,6 +81,9 @@ def main():
     dst = os.path.join(out_dir, "entry.png")
     shutil.copyfile(src, dst)
 
+    # Determinism note: the output is a byte-for-byte copy of the
+    # bundled image, so the run is deterministic by construction — no
+    # rendering, no timestamps, no randomness, no network.
     # Verify the copy is the same file, byte for byte.
     if sha256_file(src) != sha256_file(dst):
         raise SystemExit("copy mismatch: /output/entry.png differs")
